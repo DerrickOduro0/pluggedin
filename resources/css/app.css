@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--brand: #f7931e;
+		--brand-deep: #a85500;
+		--brand-light: #ffb04d;
+		--brand-tint: #fff6ea;
+		--brand-soft: #ffe3bf;
+	}
+
+	body {
+		@apply bg-stone-50 text-stone-950 antialiased;
+		background-image: radial-gradient(circle at 8% 0%, rgba(255, 227, 191, 0.55), transparent 28%),
+			radial-gradient(circle at 95% 70%, rgba(255, 246, 234, 0.95), transparent 24%);
+	}
+
+	::selection { @apply bg-brand-soft text-brand-deep; }
+}
+
+@layer components {
+	.page-shell {
+		@apply relative overflow-hidden py-10 sm:py-14;
+	}
+
+	.content-wrap {
+		@apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+	}
+
+	.section-title {
+		@apply font-display text-3xl font-normal tracking-normal text-stone-950 sm:text-4xl;
+	}
+
+	.section-subtitle {
+		@apply text-sm leading-6 text-stone-600;
+	}
+
+	.page-shell::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: radial-gradient(circle at 80% 5%, rgba(255, 227, 191, 0.45), transparent 30%);
+	}
+
+	.glass-panel {
+		@apply rounded-2xl border border-stone-200/90 bg-white shadow-[0_12px_35px_-22px_rgba(41,30,23,0.28)];
+	}
+
+	.brand-badge {
+		@apply inline-flex items-center rounded-full border border-brand-soft bg-brand-tint px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-deep;
+	}
+
+	.brand-highlight {
+		@apply rounded-md bg-brand-tint px-2 py-0.5 text-brand-deep;
+	}
+
+	.btn-primary {
+		@apply inline-flex h-11 items-center justify-center rounded-xl bg-brand px-5 text-sm font-extrabold text-stone-950 shadow-[0_10px_20px_-12px_rgba(168,85,0,0.7)] transition hover:-translate-y-0.5 hover:bg-stone-950 hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-light/50 focus:ring-offset-2;
+	}
+
+	.btn-secondary {
+		@apply inline-flex h-11 items-center justify-center rounded-xl border border-stone-300 bg-white px-5 text-sm font-bold text-stone-700 transition hover:-translate-y-0.5 hover:border-brand hover:text-brand-deep focus:outline-none focus:ring-2 focus:ring-brand-light/50 focus:ring-offset-2;
+	}
+
+	.backend-sidebar {
+		@apply rounded-2xl border border-stone-200 bg-white p-2.5 shadow-[0_12px_35px_-24px_rgba(41,30,23,0.24)];
+	}
+
+	.backend-tab {
+		@apply block rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-950;
+	}
+
+	.backend-tab-active {
+		@apply bg-brand-tint text-brand-deep hover:bg-brand-soft hover:text-brand-deep;
+	}
+
+	.backend-card {
+		@apply rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_12px_35px_-26px_rgba(41,30,23,0.22)];
+	}
+
+	.backend-table-wrap {
+		@apply overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[0_12px_35px_-26px_rgba(41,30,23,0.22)];
+	}
+
+	.backend-table {
+		@apply w-full text-sm;
+	}
+
+	.backend-th {
+		@apply bg-stone-50 p-3 text-left text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500;
+	}
+
+	.backend-td {
+		@apply p-3 align-top text-sm text-stone-700;
+	}
+
+	.backend-row {
+		@apply border-b border-stone-100 transition hover:bg-brand-tint/40;
+	}
+
+	.backend-field {
+		@apply h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand-soft/60;
+	}
+
+	.backend-btn-primary {
+		@apply inline-flex h-11 items-center justify-center rounded-xl bg-brand px-4 text-sm font-extrabold text-stone-950 transition hover:bg-stone-950 hover:text-white;
+	}
+
+	.btn-danger {
+		@apply inline-flex h-11 items-center justify-center rounded-xl bg-red-600 px-5 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2;
+	}
+
+	.btn-link {
+		@apply inline-flex items-center gap-1 text-sm font-extrabold text-brand transition hover:text-brand-deep;
+	}
+
+	.backend-btn-muted {
+		@apply inline-flex h-11 items-center justify-center rounded-xl bg-stone-800 px-4 text-sm font-bold text-white transition hover:bg-stone-700;
+	}
+
+	/* ---- Flyer touches: black, orange stripes, torn paper, handwritten tagline ---- */
+	.display-heading {
+		@apply font-display font-normal tracking-normal;
+	}
+
+	.tagline {
+		@apply font-script font-bold text-brand;
+	}
+
+	.flyer-dark {
+		@apply relative overflow-hidden bg-stone-950 text-white;
+		background-image: radial-gradient(ellipse at 25% 35%, rgba(255, 255, 255, 0.06), transparent 55%),
+			radial-gradient(ellipse at 80% 90%, rgba(255, 255, 255, 0.05), transparent 45%);
+	}
+
+	/* Diagonal orange stripes like the flyer's backdrop circle. */
+	.flyer-stripes {
+		background: repeating-linear-gradient(-55deg, var(--brand) 0 22px, transparent 22px 40px);
+	}
+
+	/* Ragged "torn paper" bottom edge on dark sections. */
+	.torn-bottom {
+		-webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat,
+			conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 26px 22px repeat-x;
+		mask: linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat,
+			conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 26px 22px repeat-x;
+	}
+
+	.orange-underline {
+		@apply underline decoration-brand decoration-[5px] underline-offset-[10px];
+	}
+
+	.social-dot {
+		@apply inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand text-stone-950 transition hover:-translate-y-0.5 hover:bg-white;
+	}
+}
+
+[x-cloak] { display: none !important; }
